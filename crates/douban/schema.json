@@ -1,0 +1,107 @@
+{
+  "type": "object",
+  "title": "Douban Extension Configuration",
+  "description": "Configure optional Douban session Cookie, fallback behavior, and read-only wishlist user mappings.",
+  "properties": {
+    "cookie": {
+      "type": "string",
+      "title": "Admin Cookie (Optional)",
+      "description": "Full Douban Cookie header string for authenticated requests. Leave empty for anonymous public metadata and charts. Sent only to m.douban.com and movie.douban.com.",
+      "format": "password",
+      "default": "",
+      "placeholder": "bid=...; dbcl2=...; ck=..."
+    },
+    "user_agent": {
+      "type": "string",
+      "title": "Custom User-Agent",
+      "description": "User-Agent header sent to Douban API endpoints.",
+      "default": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Mobile/15E148 Safari/604.1",
+      "placeholder": "Mozilla/5.0 ..."
+    },
+    "enable_desktop_fallback": {
+      "type": "boolean",
+      "title": "Enable Desktop JSON Fallback",
+      "description": "Allow fallback to movie.douban.com JSON suggest/abstract endpoints when Rexxar API has no usable data.",
+      "default": true
+    },
+    "wish_sync_enabled": {
+      "type": "boolean",
+      "title": "Enable Read-Only Wishlist Sync",
+      "description": "Read Douban wishlists and apply the selected Cue actions without automatically cancelling them.",
+      "default": false,
+      "x-cue-section": "task",
+      "x-cue-task-enabled": true
+    },
+    "wish_sync_cron": {
+      "type": "string",
+      "title": "Wishlist Schedule (UTC)",
+      "description": "Five-field cron, e.g. 0 2 * * * for 02:00 UTC daily. Leave blank for manual runs only.",
+      "default": "",
+      "x-cue-section": "task",
+      "x-cue-task-cron": true,
+      "x-cue-visible-when": {
+        "field": "wish_sync_enabled",
+        "equals": true
+      }
+    },
+    "user_mappings": {
+      "type": "string",
+      "title": "User ID Mappings",
+      "description": "One mapping per line: cue_user_id=douban_uid (lines starting with # are ignored). Multiple Cue users can share one Douban UID.",
+      "format": "textarea",
+      "default": "",
+      "placeholder": "1=12345678\n2=87654321",
+      "x-cue-section": "task",
+      "x-cue-visible-when": {
+        "field": "wish_sync_enabled",
+        "equals": true
+      }
+    },
+    "wish_sync_initial_mode": {
+      "type": "string",
+      "title": "Initial Wishlist Sync Mode",
+      "description": "Control how existing wishlist items are handled on the first sync for a user mapping.",
+      "enum": ["baseline_only", "sync_existing"],
+      "x-enum-labels": {
+        "baseline_only": "Build Baseline Only (Recommended)",
+        "sync_existing": "Sync Existing Items in Range"
+      },
+      "default": "baseline_only",
+      "x-cue-section": "task",
+      "x-cue-visible-when": {
+        "field": "wish_sync_enabled",
+        "equals": true
+      }
+    },
+    "wish_sync_actions": {
+      "type": "string",
+      "title": "Wishlist Sync Actions",
+      "description": "Request only by default. Only TV shows can be followed; follow-only skips movies.",
+      "enum": ["follow_and_request", "follow_only", "request_only"],
+      "x-enum-labels": {
+        "follow_and_request": "Follow and Request",
+        "follow_only": "Follow Only",
+        "request_only": "Request Only"
+      },
+      "default": "request_only",
+      "x-cue-section": "task",
+      "x-cue-visible-when": {
+        "field": "wish_sync_enabled",
+        "equals": true
+      }
+    },
+    "wish_sync_max_pages": {
+      "type": "integer",
+      "title": "Max Pages Per Sync",
+      "description": "Read the newest pages each run (20 entries per page). Reaching the limit establishes the baseline; older pages are not backfilled.",
+      "minimum": 1,
+      "maximum": 50,
+      "default": 5,
+      "x-cue-section": "task",
+      "x-cue-visible-when": {
+        "field": "wish_sync_enabled",
+        "equals": true
+      }
+    }
+  }
+}

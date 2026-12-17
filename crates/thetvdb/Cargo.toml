@@ -1,0 +1,49 @@
+[package]
+name = "cue-scraper-thetvdb"
+version = "0.1.0"
+edition = "2024"
+authors = ["Cue Team"]
+description = "Official TheTVDB v4 metadata scraper extension for Cue (rich TV episode guides, future air schedules, official/DVD/absolute orders)"
+license = "MIT"
+repository = "https://github.com/Ocyss/cue"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+cue-extension-sdk = { path = "../../../crates/cue-extension-sdk", features = ["scraper", "person-scraper", "identity"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[package.metadata.cue]
+id = "cue.scraper.thetvdb"
+default-locale = "en"
+multi-instance = false
+
+[package.metadata.cue.compatibility]
+min-server-version = "0.1.0"
+
+[package.metadata.cue.scraper]
+supported-kinds = ["tv", "movie"]
+provides = ["base", "artwork", "episode_guide", "schedule", "custom"]
+search-external-id = "tvdb"
+lookup-external-ids = ["tvdb", "imdb", "tmdb"]
+
+[package.metadata.cue.person]
+lookup-external-ids = ["tvdb"]
+
+[package.metadata.cue.identity.person]
+tvdb = ["imdb"]
+imdb = ["tvdb"]
+
+[package.metadata.cue.permissions]
+allowed-hosts = ["api4.thetvdb.com", "artworks.thetvdb.com"]
+
+[package.metadata.cue.http.rules.api]
+hosts = ["api4.thetvdb.com"]
+scope = "global"
+max-concurrency = 4
+min-interval-ms = 100
+jitter-ms = 0
+max-requests-per-minute = 180
+circuit-breaker-statuses = [429]

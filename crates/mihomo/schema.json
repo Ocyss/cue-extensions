@@ -1,0 +1,32 @@
+{
+  "type": "object",
+  "title": "Mihomo",
+  "description": "Paste your Mihomo (Clash.Meta) YAML configuration. Cue extracts listeners and users into selectable named proxies.",
+  "required": ["config_yaml"],
+  "properties": {
+    "host": {
+      "type": "string",
+      "title": "Connect Host Override",
+      "description": "Optional host/IP used to connect to Mihomo (e.g. 127.0.0.1 or LAN IP). Overrides 0.0.0.0 / :: listen addresses.",
+      "default": "127.0.0.1",
+      "placeholder": "127.0.0.1"
+    },
+    "scheme": {
+      "type": "string",
+      "title": "Default Proxy Protocol",
+      "description": "Protocol used for mixed/socks listeners (socks5h resolves DNS remotely via proxy).",
+      "enum": ["socks5h", "socks5", "http"],
+      "default": "socks5h"
+    },
+    "config_yaml": {
+      "type": "string",
+      "title": "Mihomo YAML Configuration",
+      "description": "Paste full or partial Mihomo YAML containing `listeners` (with `users`) or `mixed-port` + `authentication`.",
+      "format": "code",
+      "x-cue-widget": "code",
+      "x-cue-language": "yaml",
+      "minLength": 1,
+      "default": "listeners:\n  - name: cue-in\n    type: mixed\n    listen: 127.0.0.1\n    port: 10808\n    users:\n      - { username: auto, password: secret }\n      - { username: jp, password: secret }\n      - { username: hk, password: secret }\n      - { username: us, password: secret }\n"
+    }
+  }
+}

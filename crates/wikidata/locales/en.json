@@ -1,0 +1,12 @@
+{
+  "extension": {
+    "name": "Wikidata",
+    "description": "Multilingual movie, TV series and person metadata, external links and ID matching from Wikidata. No API key required."
+  },
+  "config": {
+    "maxlag": {
+      "title": "Max lag (seconds)",
+      "description": "Wikidata may defer requests when its lag exceeds this threshold. Wikimedia recommends 5 seconds. Higher values put more load on busy servers."
+    }
+  }
+}

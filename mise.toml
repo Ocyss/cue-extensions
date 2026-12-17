@@ -1,0 +1,20 @@
+[env]
+MBX_DISPLAY = "plain"
+RUST_LOG = "info,cue=debug"
+RUST_BACKTRACE = "full"
+
+[tools]
+mr-boxington = { version = "latest", workflow = "release.yml@refs/heads/main" }
+"npm:@tauri-apps/cli" = "latest"
+rust = { version = "latest", mr_boxington = true }
+
+[tasks.build]
+description = "Build and package Cue WASM extensions into extensions/dist/"
+dir = "{{config_root}}/.."
+usage = '''
+flag "--examples" help="Exclude examples from build"
+flag "--out <dir>" help="Output directory" default="extensions/dist"
+'''
+run = '''
+cargo run -p cue-extension-build -- build-all --workspace extensions/Cargo.toml --out-dir "{{usage.out}}" {{ "" if usage.examples else "--exclude-examples" }}
+'''

@@ -1,0 +1,20 @@
+{
+  "extension": {
+    "name": "AniList",
+    "description": "官方 AniList GraphQL 刮削器，开箱即用免配置，擅长番剧英文/罗马音/原名标题、社区评分、高清封面与横幅、声优/主创阵容、MAL 跨站 ID 与精确连载排期。"
+  },
+  "config": {
+    "access_token": {
+      "title": "Access Token（可选）",
+      "description": "可选的 AniList OAuth2 Bearer 令牌，留空即可免费使用公共 API。"
+    },
+    "include_adult": {
+      "title": "包含成人内容 (18+)",
+      "description": "允许在搜索结果中包含 18+ 成人向番剧条目。"
+    },
+    "base_url": {
+      "title": "GraphQL 接口地址",
+      "description": "默认 https://graphql.anilist.co，使用反代时可自定义。"
+    }
+  }
+}

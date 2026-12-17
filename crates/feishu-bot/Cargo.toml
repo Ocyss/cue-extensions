@@ -1,0 +1,36 @@
+[package]
+name = "cue-bot-feishu"
+version = "0.1.0"
+edition = "2024"
+authors = ["Cue Team"]
+description = "Official Feishu / Lark Bot extension for Cue (WebSocket long-connection & Webhook, cover image upload, Interactive Cards, buttons & commands)"
+license = "MIT"
+repository = "https://github.com/Ocyss/cue"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+cue-extension-sdk = { path = "../../../crates/cue-extension-sdk", features = ["bot"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[package.metadata.cue]
+id = "cue.bot.feishu"
+default-locale = "en"
+multi-instance = true
+
+[package.metadata.cue.compatibility]
+min-server-version = "0.1.0"
+
+[package.metadata.cue.permissions]
+allowed-hosts = ["open.feishu.cn", "open.larksuite.com"]
+
+[package.metadata.cue.http.rules.api]
+hosts = ["open.feishu.cn", "open.larksuite.com"]
+scope = "global"
+max-concurrency = 4
+min-interval-ms = 50
+jitter-ms = 0
+max-requests-per-minute = 180
+circuit-breaker-statuses = [429]

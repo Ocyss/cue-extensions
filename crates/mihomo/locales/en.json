@@ -1,0 +1,20 @@
+{
+  "extension": {
+    "name": "Mihomo",
+    "description": "Parses Mihomo (Clash.Meta) YAML listeners and users to expose selectable per-region/per-user outbound proxies."
+  },
+  "config": {
+    "host": {
+      "title": "Connect Host Override",
+      "description": "Host/IP used by Cue Server to reach Mihomo (overrides 0.0.0.0 / ::)."
+    },
+    "scheme": {
+      "title": "Default Proxy Protocol",
+      "description": "Protocol for mixed/socks listeners (socks5h recommended for remote DNS)."
+    },
+    "config_yaml": {
+      "title": "Mihomo YAML Configuration",
+      "description": "Mihomo YAML containing `listeners` (with `users`) or `mixed-port` + `authentication`."
+    }
+  }
+}

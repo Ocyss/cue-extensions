@@ -1,0 +1,143 @@
+{
+  "extension": {
+    "name": "115 Cloud Drive",
+    "description": "Official 115 Cloud Drive virtual filesystem supporting multi-account instances, QR code sign-in, Open OAuth, partitioned flat scanning, incremental watching, and direct/proxied playback."
+  },
+  "config": {
+    "title": "115 Cloud Drive Configuration",
+    "description": "Create one instance per 115 account. Sign in quickly with the 115 mobile app QR code, paste a Cookie manually, or authorize via 115 Open Platform.",
+    "auth_mode": {
+      "title": "Authentication Mode",
+      "description": "Choose how to authorize this 115 account instance.",
+      "options": {
+        "qr_cookie": "QR Code Login (Cookie)",
+        "manual_cookie": "Manual Cookie",
+        "open_oauth": "115 Open Platform (OAuth)"
+      }
+    },
+    "qr_app": {
+      "title": "QR Login Terminal",
+      "description": "Different terminal profiles keep separate sessions without kicking out your web browser.",
+      "options": {
+        "alipaymini": "Alipay Mini Program (Recommended)",
+        "wechatmini": "WeChat Mini Program",
+        "web": "Web Browser",
+        "android": "Android App",
+        "ios": "iOS App",
+        "tv": "115 TV",
+        "linux": "115 Linux",
+        "mac": "115 macOS",
+        "windows": "115 Windows",
+        "qandroid": "115 Pad (Android)"
+      }
+    },
+    "qr_login": {
+      "title": "QR Code Sign-In",
+      "description": "Click to generate a QR code and scan it with the 115 mobile app. Cookie will be filled automatically.",
+      "start_label": "Generate QR Code",
+      "retry_label": "Refresh QR Code",
+      "cancel_label": "Cancel"
+    },
+    "cookie": {
+      "title": "115 Cookie",
+      "description": "Automatically populated after QR sign-in, or paste UID=...; CID=...; SEID=...; KID=... manually.",
+      "placeholder": "UID=...; CID=...; SEID=...; KID=..."
+    },
+    "open_client_id": {
+      "title": "Open Platform AppID (client_id)",
+      "description": "Your 115 Open Platform AppID used for Device Code authorization.",
+      "placeholder": "10019xxxx"
+    },
+    "open_qr_login": {
+      "title": "Open Platform QR Authorization",
+      "description": "Generate an official 115 Open Platform QR code and scan it with the 115 mobile app.",
+      "start_label": "Start Authorization",
+      "retry_label": "Refresh QR Code",
+      "cancel_label": "Cancel"
+    },
+    "open_refresh_token": {
+      "title": "Open Refresh Token",
+      "description": "Automatically populated after Open QR authorization, or paste an existing refresh_token."
+    },
+    "playback_mode": {
+      "title": "Playback Delivery",
+      "description": "Server Proxy forwards the required User-Agent and CDN cookies (recommended for Cookie mode). 302 Redirect lets players connect directly.",
+      "options": {
+        "proxy": "Server Proxy (Recommended)",
+        "redirect": "302 Direct Redirect"
+      }
+    },
+    "watch_mode": {
+      "title": "Change Watching",
+      "description": "Monitor 115 life behavior events for incremental sync, or disable for manual sync only.",
+      "options": {
+        "life": "115 Life Events (Incremental)",
+        "off": "Off (Manual Sync Only)"
+      }
+    },
+    "poll_interval_sec": {
+      "title": "Poll Interval (seconds)",
+      "description": "Seconds between incremental change checks (minimum 10s, 60s+ recommended)."
+    },
+    "reconcile_interval_min": {
+      "title": "Background Reconcile Interval (minutes)",
+      "description": "Interval between staggered partitioned flat-scan batches to catch missed events. Set to 0 to disable."
+    },
+    "reconcile_pages_per_batch": {
+      "title": "Reconcile Pages per Batch",
+      "description": "Maximum flat-scan pages (up to 1,150 files/page) per wake-up. Incomplete partitions emit additions/moves only and defer deletions until 100% finished."
+    },
+    "read_only": {
+      "title": "Read-only Mode",
+      "description": "Block remote create, move, rename, and delete operations to keep cloud files safe."
+    },
+    "user_agent": {
+      "title": "User-Agent",
+      "description": "Must match between download-link signing and media playback."
+    }
+  },
+  "validate": {
+    "cookie_ok": "Cookie syntax looks valid (UID %{uid}).",
+    "open_appid_hint": "115 Open Platform requires an existing AppID or refresh_token. If you do not have one, switch to QR Code Login (Cookie).",
+    "open_no_life": "115 Open Platform does not provide a life event stream; incremental updates will rely on the background partitioned reconcile schedule below.",
+    "reconcile_off": "Background partitioned reconciliation is disabled. Only 115 life events and manual syncs will update projections.",
+    "reconcile_off_open": "Background reconciliation is disabled and Open OAuth has no life event stream; projections will only update on manual sync.",
+    "reconcile_eta_known": "%{projections} projection(s), %{partitions} partition(s), %{files} files (~%{pages} pages, %{batches} batches at %{pages_per_batch} pages/batch). Every %{interval} min → estimated full library cycle: ~%{eta} (for ~1 cycle/day, try ~%{daily_rec} min).",
+    "reconcile_eta_aggressive": "Fast schedule: %{partitions} partition(s) / %{batches} batches every %{interval} min (~%{eta} per full cycle, %{pages_per_batch} pages/batch). Consider raising the interval toward ~%{daily_rec} min for ~1 cycle/day to reduce API pressure.",
+    "reconcile_eta_pending": "Will scan up to %{pages_per_batch} flat pages every %{interval} min per partition once initial full scan completes (exact full-library ETA will appear automatically after the first scan).",
+    "poll_too_fast": "Polling under 30s increases 115 life API frequency; 60s or higher is recommended for long-term account safety."
+  },
+  "auth": {
+    "scan_prompt": "Scan with the 115 mobile app",
+    "scan_detail": "Terminal profile: %{app}. Waiting for scan...",
+    "open_scan_detail": "Open Platform AppID: %{client_id}. Scan and confirm in the 115 app.",
+    "scanned": "QR code scanned",
+    "scanned_detail": "Please tap Confirm on your phone to complete sign-in.",
+    "success": "Sign-in successful",
+    "success_cookie_detail": "Cookie has been filled into the form automatically. Click Validate & Enable to finish.",
+    "success_open_detail": "Open Platform token acquired and filled automatically. Click Validate & Enable to finish.",
+    "expired": "QR code expired",
+    "expired_detail": "Click Refresh QR Code to generate a new one.",
+    "canceled": "Sign-in canceled",
+    "canceled_detail": "You canceled the sign-in on your phone."
+  },
+  "health": {
+    "ok_cookie": "Connected to 115 (UID %{uid}, used %{used} / %{total})",
+    "ok_cookie_basic": "Connected to 115 (UID %{uid})",
+    "ok_open": "Connected to 115 Open API (%{user}, used %{used} / %{total})",
+    "ok_open_basic": "Connected to 115 Open API (%{user})"
+  },
+  "error": {
+    "missing_cookie": "115 Cookie is required. Scan the QR code or paste your Cookie first.",
+    "invalid_cookie": "Invalid 115 Cookie: must include UID, CID, and SEID fields.",
+    "missing_client_id": "Please enter your 115 Open Platform AppID (client_id) first.",
+    "missing_refresh_token": "Open Refresh Token is required. Authorize via QR code or paste a refresh_token.",
+    "auth_expired": "115 session expired or unauthorized. Please sign in again.",
+    "rate_limited": "115 API rate limit or risk verification triggered. Please retry later.",
+    "read_only": "This 115 instance is configured in read-only mode.",
+    "not_found": "115 entry not found: %{target}",
+    "open_not_supported": "This operation is not available in the current 115 authentication mode.",
+    "invalid_session": "Invalid or corrupted login session.",
+    "api_failed": "115 API error: %{detail}"
+  }
+}

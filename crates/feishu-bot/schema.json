@@ -1,0 +1,51 @@
+{
+  "type": "object",
+  "title": "Feishu / Lark Bot Configuration",
+  "description": "Configure a Feishu/Lark custom app bot supporting WebSocket long-connection (zero public IP) or Webhook.",
+  "required": ["app_id", "app_secret"],
+  "properties": {
+    "app_id": {
+      "type": "string",
+      "title": "App ID",
+      "description": "App ID from Feishu/Lark Open Platform.",
+      "minLength": 1,
+      "placeholder": "cli_a1b2c3..."
+    },
+    "app_secret": {
+      "type": "string",
+      "title": "App Secret",
+      "description": "App Secret from Feishu/Lark Open Platform.",
+      "format": "password",
+      "minLength": 1,
+      "placeholder": "App Secret"
+    },
+    "mode": {
+      "type": "string",
+      "title": "Receive Mode",
+      "description": "WebSocket long-connection requires no public URL; Webhook receives POSTs at /webhooks/bot/{instance_id}.",
+      "enum": ["websocket", "webhook"],
+      "default": "websocket"
+    },
+    "default_chat_ids": {
+      "type": "string",
+      "title": "Default Notification Targets",
+      "description": "Comma-separated chat_id (oc_...) or open_id (ou_...) values. Send /id to the bot to inspect your chat ID.",
+      "default": "",
+      "placeholder": "oc_xxxx,ou_yyyy"
+    },
+    "verification_token": {
+      "type": "string",
+      "title": "Verification Token",
+      "description": "Optional verification token checked in Webhook mode.",
+      "format": "password",
+      "default": ""
+    },
+    "api_base_url": {
+      "type": "string",
+      "title": "API Base URL",
+      "description": "Use https://open.feishu.cn for Feishu (CN) or https://open.larksuite.com for Lark (Global).",
+      "default": "https://open.feishu.cn",
+      "placeholder": "https://open.feishu.cn"
+    }
+  }
+}

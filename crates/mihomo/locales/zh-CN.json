@@ -1,0 +1,20 @@
+{
+  "extension": {
+    "name": "Mihomo",
+    "description": "轻量解析 Mihomo (Clash.Meta) YAML 配置中的 listeners 与 users，自动向上层提供可选的命名出站代理。"
+  },
+  "config": {
+    "host": {
+      "title": "连接主机地址",
+      "description": "Cue 服务端连接 Mihomo 所使用的主机或 IP（当监听地址为 0.0.0.0 / :: 时使用此地址）。"
+    },
+    "scheme": {
+      "title": "默认代理协议",
+      "description": "mixed/socks 监听器使用的协议（推荐 socks5h 以通过代理解析 DNS）。"
+    },
+    "config_yaml": {
+      "title": "Mihomo YAML 配置",
+      "description": "粘贴包含 `listeners`（含 `users`）或 `mixed-port` + `authentication` 的 Mihomo YAML 配置。"
+    }
+  }
+}

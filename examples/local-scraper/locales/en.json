@@ -1,0 +1,6 @@
+{
+  "extension": {
+    "name": "Local Rule Scraper",
+    "description": "Offline rule-based metadata scraper with custom keyword rules, built-in sample catalog, and procedural fallback for testing organize workflows."
+  }
+}

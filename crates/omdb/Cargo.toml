@@ -1,0 +1,42 @@
+[package]
+name = "cue-scraper-omdb"
+version = "0.1.0"
+edition = "2024"
+authors = ["Cue Team"]
+description = "Official OMDb / IMDb metadata scraper extension for Cue (IMDb, Rotten Tomatoes, Metacritic ratings, awards & box office)"
+license = "MIT"
+repository = "https://github.com/Ocyss/cue"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+cue-extension-sdk = { path = "../../../crates/cue-extension-sdk", features = ["scraper"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[package.metadata.cue]
+id = "cue.scraper.omdb"
+default-locale = "en"
+multi-instance = false
+
+[package.metadata.cue.compatibility]
+min-server-version = "0.1.0"
+
+[package.metadata.cue.scraper]
+supported-kinds = ["movie", "tv"]
+provides = ["base", "ratings", "custom"]
+search-external-id = "imdb"
+lookup-external-ids = ["imdb"]
+
+[package.metadata.cue.permissions]
+allowed-hosts = ["www.omdbapi.com"]
+
+[package.metadata.cue.http.rules.api]
+hosts = ["www.omdbapi.com"]
+scope = "global"
+max-concurrency = 4
+min-interval-ms = 120
+jitter-ms = 0
+max-requests-per-minute = 120
+circuit-breaker-statuses = [429]

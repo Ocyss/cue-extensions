@@ -1,0 +1,12 @@
+{
+  "extension": {
+    "name": "维基数据",
+    "description": "从维基数据获取电影、剧集和人物的多语言资料、外部链接和跨平台 ID，无需 API 密钥。"
+  },
+  "config": {
+    "maxlag": {
+      "title": "最大延迟（秒）",
+      "description": "当 Wikidata 的内部延迟超过此阈值时，可能会要求稍后重试。Wikimedia 建议设为 5 秒。数值越大，服务器繁忙时承受的负载越高。"
+    }
+  }
+}

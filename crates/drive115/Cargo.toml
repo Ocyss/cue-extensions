@@ -1,0 +1,84 @@
+[package]
+name = "cue-drive115"
+version = "0.1.0"
+edition = "2024"
+authors = ["Cue Team"]
+description = "115 Cloud Drive VFS extension for Cue"
+license = "MIT"
+repository = "https://github.com/Ocyss/cue-extensions"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+base64 = "0.22"
+cue-extension-sdk = { path = "../../../crates/cue-extension-sdk", features = ["storage-http", "status-cards"] }
+md-5 = "0.10"
+num-bigint = { version = "0.4", default-features = false }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+
+[package.metadata.cue]
+id = "cue.drive.115"
+default-locale = "en"
+multi-instance = true
+
+[package.metadata.cue.compatibility]
+min-server-version = "0.1.0"
+
+[package.metadata.cue.storage]
+modes = ["direct", "projection"]
+web-dir-url-template = "https://115.com/storage/netdisk?cid={id}"
+
+[package.metadata.cue.permissions]
+allowed-hosts = [
+  "qrcodeapi.115.com",
+  "passportapi.115.com",
+  "webapi.115.com",
+  "proapi.115.com",
+  "my.115.com",
+  "life.115.com",
+  "*.115cdn.net",
+  "*.115cdn.com",
+]
+
+[package.metadata.cue.http.rules.api]
+hosts = ["webapi.115.com", "proapi.115.com", "life.115.com", "my.115.com"]
+scope = "instance"
+max-concurrency = 1
+min-interval-ms = 1500
+jitter-ms = 500
+max-requests-per-minute = 30
+max-background-requests-per-hour = 600
+circuit-breaker-statuses = [405, 429]
+
+[package.metadata.cue.http.rules.api.groups.list]
+min-interval-ms = 2000
+
+[package.metadata.cue.http.rules.api.groups.life]
+min-interval-ms = 6000
+
+[package.metadata.cue.http.rules.api.groups.write]
+min-interval-ms = 2000
+
+[package.metadata.cue.http.rules.api.groups.playback]
+min-interval-ms = 1200
+
+[package.metadata.cue.http.rules.auth]
+hosts = ["qrcodeapi.115.com", "passportapi.115.com"]
+scope = "global"
+max-concurrency = 1
+min-interval-ms = 1000
+jitter-ms = 300
+max-requests-per-minute = 30
+circuit-breaker-statuses = [405, 429]
+
+[package.metadata.cue.http.rules.cdn]
+hosts = ["*.115cdn.net", "*.115cdn.com"]
+scope = "instance"
+max-concurrency = 8
+min-interval-ms = 0
+jitter-ms = 0
+max-requests-per-minute = 600
+circuit-breaker-statuses = [429]

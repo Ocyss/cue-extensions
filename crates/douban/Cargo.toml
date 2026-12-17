@@ -1,0 +1,57 @@
+[package]
+name = "cue-scraper-douban"
+version = "0.1.0"
+edition = "2024"
+authors = ["Cue Team"]
+description = "Official Douban (豆瓣) metadata scraper, public charts, and read-only wishlist sync extension for Cue"
+license = "MIT"
+repository = "https://github.com/Ocyss/cue"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+cue-extension-sdk = { path = "../../../crates/cue-extension-sdk", features = ["scraper-discovery-task", "identity", "person-scraper"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[package.metadata.cue]
+id = "cue.scraper.douban"
+default-locale = "en"
+multi-instance = false
+recommends = ["cue.scraper.tmdb"]
+
+[package.metadata.cue.compatibility]
+min-server-version = "0.1.0"
+
+[package.metadata.cue.scraper]
+supported-kinds = ["movie", "tv"]
+provides = ["base", "artwork", "ratings", "episode_guide", "custom"]
+search-external-id = "douban"
+lookup-external-ids = ["douban"]
+
+[package.metadata.cue.person]
+lookup-external-ids = ["douban", "douban_personage"]
+
+[package.metadata.cue.identity.person]
+douban = ["douban_personage", "imdb"]
+douban_personage = ["douban", "imdb"]
+
+[package.metadata.cue.identity.movie]
+douban = ["imdb"]
+
+[package.metadata.cue.identity.tv]
+douban = ["imdb"]
+
+[package.metadata.cue.permissions]
+allowed-hosts = ["m.douban.com", "movie.douban.com", "www.douban.com"]
+
+[package.metadata.cue.http.rules.api]
+hosts = ["m.douban.com", "movie.douban.com", "www.douban.com"]
+scope = "global"
+max-concurrency = 1
+min-interval-ms = 2000
+jitter-ms = 800
+max-requests-per-minute = 15
+max-background-requests-per-hour = 180
+circuit-breaker-statuses = [403, 418, 429]

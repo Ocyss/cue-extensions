@@ -1,0 +1,28 @@
+{
+  "extension": {
+    "name": "TheTVDB",
+    "description": "Official TheTVDB v4 scraper excelling at TV series schedules, airing weekdays/times, and complete future episode guides."
+  },
+  "config": {
+    "api_key": {
+      "title": "TheTVDB v4 API Key",
+      "description": "API Key obtained from your TheTVDB developer dashboard."
+    },
+    "pin": {
+      "title": "Subscriber PIN (Optional)",
+      "description": "Required only for user-supported keys."
+    },
+    "language": {
+      "title": "Preferred Language",
+      "description": "ISO 639-2 language code for localized titles and episode synopses."
+    },
+    "episode_order": {
+      "title": "Episode Order",
+      "description": "Choose Official, DVD, or Absolute episode ordering."
+    },
+    "base_url": {
+      "title": "API Base URL",
+      "description": "Optional custom TheTVDB v4 reverse proxy URL."
+    }
+  }
+}

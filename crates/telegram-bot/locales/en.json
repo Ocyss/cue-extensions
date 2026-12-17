@@ -1,0 +1,28 @@
+{
+  "extension": {
+    "name": "Telegram Bot",
+    "description": "Official Telegram Bot supporting Long-Poll & Webhook, cover photos, HTML messages, inline buttons, and command menus."
+  },
+  "config": {
+    "bot_token": {
+      "title": "Bot Token",
+      "description": "Token obtained from @BotFather."
+    },
+    "mode": {
+      "title": "Receive Mode",
+      "description": "Long Polling works behind NAT without public URL; Webhook receives POST at /webhooks/bot/{instance_id}."
+    },
+    "default_chat_ids": {
+      "title": "Default Notification Chat IDs",
+      "description": "Comma-separated chat IDs for notifications. Send /id to the bot to inspect your chat ID."
+    },
+    "webhook_secret": {
+      "title": "Webhook Secret Token",
+      "description": "Optional secret checked against X-Telegram-Bot-Api-Secret-Token."
+    },
+    "api_base_url": {
+      "title": "API Base URL",
+      "description": "Default https://api.telegram.org."
+    }
+  }
+}

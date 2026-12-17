@@ -1,0 +1,40 @@
+{
+  "extension": {
+    "name": "文本虚拟文件系统",
+    "description": "通过编辑扩展数据目录下的 tree.txt 模拟网盘目录树，支持自动整理重命名、变更同步、本地 STRM 投影与多跳 302 鉴权播放。"
+  },
+  "config": {
+    "file": {
+      "title": "虚拟目录树文件路径",
+      "description": "默认 ~/tree.txt，对应扩展数据目录下的 tree.txt。支持 ~/子路径、相对路径及 {instance_id} 占位符，禁止使用 .. 越权访问外部目录。"
+    },
+    "watch_mode": {
+      "title": "变更监听方式",
+      "description": "由扩展控制的变更感知策略；检测到 tree.txt 修改后会向上层推送同步事件。",
+      "enum": {
+        "poll": "定时轮询推送",
+        "off": "关闭自动监听（仅手动同步）"
+      }
+    },
+    "poll_interval_sec": {
+      "title": "轮询间隔（秒）",
+      "description": "当监听方式为定时轮询时生效，范围 1~3600 秒。"
+    },
+    "playback_mode": {
+      "title": "播放传输策略",
+      "description": "302 重定向由客户端直连目标地址；服务端代理转发（Proxy）由 Cue 服务端附带私有请求头转发 Range 流。",
+      "enum": {
+        "redirect": "302 重定向直连",
+        "proxy": "服务端代理转发 (Proxy)"
+      }
+    },
+    "multi_hop_redirect": {
+      "title": "启用多跳 302 鉴权重定向",
+      "description": "在 302 重定向模式下，开启后播放链路会经过 hop1 → hop2 动态签名重定向，模拟网盘实时直链鉴权流程。"
+    },
+    "default_media_url": {
+      "title": "默认上游播放地址",
+      "description": "可选。当条目未单独指定 -> https://... 时指向此地址；留空则由内置演示路由返回测试媒体流。"
+    }
+  }
+}

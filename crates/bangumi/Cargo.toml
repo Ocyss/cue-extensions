@@ -1,0 +1,42 @@
+[package]
+name = "cue-scraper-bangumi"
+version = "0.1.0"
+edition = "2024"
+authors = ["Cue Team"]
+description = "Official Bangumi (bgm.tv) v0 metadata scraper extension for Cue (anime, donghua, Chinese titles, episode guides & broadcast days)"
+license = "MIT"
+repository = "https://github.com/Ocyss/cue"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+cue-extension-sdk = { path = "../../../crates/cue-extension-sdk", features = ["scraper"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[package.metadata.cue]
+id = "cue.scraper.bangumi"
+default-locale = "en"
+multi-instance = false
+
+[package.metadata.cue.compatibility]
+min-server-version = "0.1.0"
+
+[package.metadata.cue.scraper]
+supported-kinds = ["tv", "movie"]
+provides = ["base", "ratings", "episode_guide", "schedule", "custom"]
+search-external-id = "bangumi"
+lookup-external-ids = ["bangumi"]
+
+[package.metadata.cue.permissions]
+allowed-hosts = ["api.bgm.tv", "lain.bgm.tv"]
+
+[package.metadata.cue.http.rules.api]
+hosts = ["api.bgm.tv"]
+scope = "global"
+max-concurrency = 4
+min-interval-ms = 120
+jitter-ms = 0
+max-requests-per-minute = 180
+circuit-breaker-statuses = [429]

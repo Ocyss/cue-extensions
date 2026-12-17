@@ -1,0 +1,20 @@
+{
+  "extension": {
+    "name": "Bangumi",
+    "description": "Official Bangumi (bgm.tv) scraper excelling at anime/donghua Chinese titles, episode guides, broadcast weekdays, rankings, and studio infobox metadata."
+  },
+  "config": {
+    "access_token": {
+      "title": "Access Token (Optional)",
+      "description": "Optional Bangumi Bearer token for NSFW access or higher limits."
+    },
+    "user_agent": {
+      "title": "User-Agent",
+      "description": "User-Agent header sent to Bangumi API."
+    },
+    "base_url": {
+      "title": "API Base URL",
+      "description": "Default https://api.bgm.tv."
+    }
+  }
+}

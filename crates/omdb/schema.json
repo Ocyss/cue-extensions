@@ -1,0 +1,23 @@
+{
+  "type": "object",
+  "title": "OMDb / IMDb Scraper Configuration",
+  "description": "Configure your OMDb API Key to complement TMDB/TVDB with IMDb, Rotten Tomatoes, and Metacritic ratings, awards, and box office.",
+  "required": ["api_key"],
+  "properties": {
+    "api_key": {
+      "type": "string",
+      "title": "OMDb API Key",
+      "description": "API Key obtained from https://www.omdbapi.com/apikey.aspx.",
+      "format": "password",
+      "minLength": 1,
+      "placeholder": "OMDb API Key"
+    },
+    "base_url": {
+      "type": "string",
+      "title": "API Base URL",
+      "description": "Default https://www.omdbapi.com; override only for a custom proxy.",
+      "default": "https://www.omdbapi.com",
+      "placeholder": "https://www.omdbapi.com"
+    }
+  }
+}

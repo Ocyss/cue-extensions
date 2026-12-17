@@ -1,0 +1,58 @@
+[package]
+name = "cue-scraper-tmdb"
+version = "0.1.0"
+edition = "2024"
+authors = ["Cue Team"]
+description = "Official TMDB (The Movie Database) v3/v4 metadata scraper extension for Cue"
+license = "MIT"
+repository = "https://github.com/Ocyss/cue"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+cue-extension-sdk = { path = "../../../crates/cue-extension-sdk", features = ["scraper-discovery", "identity", "person-scraper"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[package.metadata.cue]
+id = "cue.scraper.tmdb"
+default-locale = "en"
+multi-instance = false
+
+[package.metadata.cue.compatibility]
+min-server-version = "0.1.0"
+
+[package.metadata.cue.scraper]
+supported-kinds = ["movie", "tv"]
+provides = ["base", "artwork", "ratings", "episode_guide", "schedule", "custom"]
+search-external-id = "tmdb"
+lookup-external-ids = ["tmdb", "imdb", "tvdb"]
+
+[package.metadata.cue.person]
+lookup-external-ids = ["tmdb"]
+
+[package.metadata.cue.identity.person]
+tmdb = ["imdb"]
+imdb = ["tmdb"]
+
+[package.metadata.cue.identity.movie]
+tmdb = ["imdb"]
+imdb = ["tmdb"]
+
+[package.metadata.cue.identity.tv]
+tmdb = ["imdb", "tvdb"]
+imdb = ["tmdb", "tvdb"]
+tvdb = ["tmdb", "imdb"]
+
+[package.metadata.cue.permissions]
+allowed-hosts = ["api.themoviedb.org", "image.tmdb.org"]
+
+[package.metadata.cue.http.rules.api]
+hosts = ["api.themoviedb.org"]
+scope = "global"
+max-concurrency = 6
+min-interval-ms = 50
+jitter-ms = 0
+max-requests-per-minute = 240
+circuit-breaker-statuses = [429]

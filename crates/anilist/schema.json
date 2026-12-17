@@ -1,0 +1,28 @@
+{
+  "type": "object",
+  "title": "AniList Scraper Configuration",
+  "description": "Zero-config public AniList GraphQL v2 API. Add an optional Bearer token for authenticated requests.",
+  "properties": {
+    "access_token": {
+      "type": "string",
+      "title": "Access Token (Optional)",
+      "description": "Optional OAuth2 Bearer token from https://anilist.co/settings/developer.",
+      "format": "password",
+      "default": "",
+      "placeholder": "Optional AniList Bearer Token"
+    },
+    "include_adult": {
+      "type": "boolean",
+      "title": "Include Adult (18+) Entries",
+      "description": "Allow adult-rated anime entries in search results.",
+      "default": false
+    },
+    "base_url": {
+      "type": "string",
+      "title": "GraphQL Endpoint URL",
+      "description": "Default https://graphql.anilist.co; override only for a custom proxy.",
+      "default": "https://graphql.anilist.co",
+      "placeholder": "https://graphql.anilist.co"
+    }
+  }
+}

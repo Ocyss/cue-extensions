@@ -1,0 +1,29 @@
+{
+  "type": "object",
+  "title": "Bangumi (bgm.tv) Scraper Configuration",
+  "description": "Zero-config public Bangumi v0 API. Add an optional Access Token for higher rate limits or NSFW entries.",
+  "properties": {
+    "access_token": {
+      "type": "string",
+      "title": "Access Token (Optional)",
+      "description": "Optional Bearer token from https://next.bgm.tv/demo/access-token.",
+      "format": "password",
+      "default": "",
+      "placeholder": "Optional Bangumi Bearer Token"
+    },
+    "user_agent": {
+      "type": "string",
+      "title": "Custom User-Agent",
+      "description": "Bangumi recommends identifying your client in User-Agent.",
+      "default": "CueMediaServer/0.1 (https://github.com/Ocyss/cue)",
+      "placeholder": "CueMediaServer/0.1"
+    },
+    "base_url": {
+      "type": "string",
+      "title": "API Base URL",
+      "description": "Default https://api.bgm.tv; override only for a custom proxy.",
+      "default": "https://api.bgm.tv",
+      "placeholder": "https://api.bgm.tv"
+    }
+  }
+}

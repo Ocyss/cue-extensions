@@ -1,0 +1,51 @@
+{
+  "type": "object",
+  "title": "TMDB Scraper Configuration",
+  "description": "Configure your TMDB v3 API Key or v4 Read Access Token.",
+  "required": ["api_key"],
+  "properties": {
+    "api_key": {
+      "type": "string",
+      "title": "API Key / Read Access Token",
+      "description": "Supports both TMDB v3 API Key and v4 Bearer JWT token (auto-detected).",
+      "format": "password",
+      "minLength": 1,
+      "placeholder": "TMDB v3 API Key or v4 Bearer Token"
+    },
+    "language": {
+      "type": "string",
+      "title": "Metadata Language",
+      "description": "Preferred ISO language-region code for titles, synopses, and episode guides.",
+      "enum": ["zh-CN", "zh-TW", "zh-HK", "en-US", "ja-JP", "ko-KR"],
+      "x-enum-labels": {
+        "zh-CN": "简体中文 (zh-CN)",
+        "zh-TW": "繁體中文 (zh-TW)",
+        "zh-HK": "粵語繁體 (zh-HK)",
+        "en-US": "English (en-US)",
+        "ja-JP": "日本語 (ja-JP)",
+        "ko-KR": "한국어 (ko-KR)"
+      },
+      "default": "zh-CN"
+    },
+    "base_url": {
+      "type": "string",
+      "title": "API Base URL",
+      "description": "Override only if using a custom TMDB reverse proxy.",
+      "default": "https://api.themoviedb.org/3",
+      "placeholder": "https://api.themoviedb.org/3"
+    },
+    "image_base_url": {
+      "type": "string",
+      "title": "Image CDN Base URL",
+      "description": "Base URL used to build poster, backdrop, clearlogo, and still image URLs.",
+      "default": "https://image.tmdb.org/t/p",
+      "placeholder": "https://image.tmdb.org/t/p"
+    },
+    "include_adult": {
+      "type": "boolean",
+      "title": "Include Adult Titles in Search",
+      "description": "Allow TMDB search endpoints to return adult-flagged titles.",
+      "default": true
+    }
+  }
+}

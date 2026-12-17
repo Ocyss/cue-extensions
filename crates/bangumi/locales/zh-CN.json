@@ -1,0 +1,20 @@
+{
+  "extension": {
+    "name": "Bangumi 番组计划",
+    "description": "官方 Bangumi (bgm.tv) 刮削器，开箱即用免配置，擅长日番/国漫中文译名、总集数、放送星期、分集列表与排名评分。"
+  },
+  "config": {
+    "access_token": {
+      "title": "Access Token（可选）",
+      "description": "可选的个人令牌，用于解锁受限条目或提升请求配额，留空即可免费使用。"
+    },
+    "user_agent": {
+      "title": "User-Agent 标识",
+      "description": "遵循 Bangumi API 规范发送的客户端标识。"
+    },
+    "base_url": {
+      "title": "API 地址",
+      "description": "默认 https://api.bgm.tv，使用反代时可自定义。"
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "extension": {
+    "name": "Feishu / Lark Bot",
+    "description": "Official Feishu/Lark Bot supporting WebSocket long-connection & Webhook, cover image uploads, Interactive Cards, buttons, and commands."
+  },
+  "config": {
+    "app_id": {
+      "title": "App ID",
+      "description": "App ID from Feishu/Lark Open Platform."
+    },
+    "app_secret": {
+      "title": "App Secret",
+      "description": "App Secret from Feishu/Lark Open Platform."
+    },
+    "mode": {
+      "title": "Receive Mode",
+      "description": "WebSocket long-connection works behind NAT without public URL; Webhook receives POST at /webhooks/bot/{instance_id}."
+    },
+    "default_chat_ids": {
+      "title": "Default Notification Targets",
+      "description": "Comma-separated chat_id (oc_...) or open_id (ou_...) targets. Send /id to the bot to inspect your chat ID."
+    },
+    "verification_token": {
+      "title": "Verification Token",
+      "description": "Optional verification token for Webhook mode."
+    },
+    "api_base_url": {
+      "title": "API Base URL",
+      "description": "https://open.feishu.cn for Feishu or https://open.larksuite.com for Lark."
+    }
+  }
+}

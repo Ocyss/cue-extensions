@@ -1,0 +1,57 @@
+{
+  "type": "object",
+  "title": "TheTVDB v4 Scraper Configuration",
+  "description": "Configure your TheTVDB v4 API Key (and optional Subscriber PIN) for full TV series air schedules and future episode guides.",
+  "required": ["api_key"],
+  "properties": {
+    "api_key": {
+      "type": "string",
+      "title": "TheTVDB v4 API Key",
+      "description": "Project API key from https://thetvdb.com/dashboard/account/apikeys.",
+      "format": "password",
+      "minLength": 1,
+      "placeholder": "TheTVDB v4 API Key"
+    },
+    "pin": {
+      "type": "string",
+      "title": "Subscriber PIN (Optional)",
+      "description": "Optional user PIN required only for user-supported API keys.",
+      "format": "password",
+      "default": "",
+      "placeholder": "Optional PIN"
+    },
+    "language": {
+      "type": "string",
+      "title": "Preferred Language (ISO 639-2)",
+      "description": "Three-letter language code used for TheTVDB translations.",
+      "enum": ["zho", "zhtw", "eng", "jpn", "kor"],
+      "x-enum-labels": {
+        "zho": "简体中文 (zho)",
+        "zhtw": "繁體中文 (zhtw)",
+        "eng": "English (eng)",
+        "jpn": "日本語 (jpn)",
+        "kor": "한국어 (kor)"
+      },
+      "default": "zho"
+    },
+    "episode_order": {
+      "type": "string",
+      "title": "Episode Order Mode",
+      "description": "Preferred season/episode numbering order from TheTVDB.",
+      "enum": ["official", "dvd", "absolute"],
+      "x-enum-labels": {
+        "official": "Official Aired Order",
+        "dvd": "DVD Order",
+        "absolute": "Absolute Order"
+      },
+      "default": "official"
+    },
+    "base_url": {
+      "type": "string",
+      "title": "API Base URL",
+      "description": "Default https://api4.thetvdb.com/v4; override only for a custom proxy.",
+      "default": "https://api4.thetvdb.com/v4",
+      "placeholder": "https://api4.thetvdb.com/v4"
+    }
+  }
+}

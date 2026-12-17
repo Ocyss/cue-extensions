@@ -1,0 +1,59 @@
+{
+  "type": "object",
+  "title": "Text VFS Configuration",
+  "description": "Simulate a cloud drive tree using a brace-syntax .txt file inside the extension's sandbox data directory.",
+  "required": ["file"],
+  "properties": {
+    "file": {
+      "type": "string",
+      "title": "Virtual Tree File Path",
+      "description": "Default ~/tree.txt under extension data dir. Supports ~/subpath and {instance_id} placeholder; '..' is forbidden.",
+      "minLength": 1,
+      "default": "~/tree.txt",
+      "placeholder": "~/tree.txt"
+    },
+    "watch_mode": {
+      "type": "string",
+      "title": "Change Watch Mode",
+      "description": "Strategy for detecting changes in tree.txt and pushing sync events.",
+      "enum": ["poll", "off"],
+      "x-enum-labels": {
+        "poll": "Periodic Polling",
+        "off": "Manual Sync Only"
+      },
+      "default": "poll"
+    },
+    "poll_interval_sec": {
+      "type": "integer",
+      "title": "Poll Interval (seconds)",
+      "description": "Polling interval in seconds when watch mode is poll (1~3600).",
+      "minimum": 1,
+      "maximum": 3600,
+      "default": 5
+    },
+    "playback_mode": {
+      "type": "string",
+      "title": "Playback Delivery Mode",
+      "description": "302 Redirect lets clients connect directly; Server Proxy forwards Range streams with private upstream headers.",
+      "enum": ["redirect", "proxy"],
+      "x-enum-labels": {
+        "redirect": "302 Redirect",
+        "proxy": "Server Proxy"
+      },
+      "default": "redirect"
+    },
+    "multi_hop_redirect": {
+      "type": "boolean",
+      "title": "Enable Multi-hop 302 Auth Redirect",
+      "description": "Simulate dynamic signed redirects (hop1 -> hop2 -> media) in 302 Redirect mode.",
+      "default": true
+    },
+    "default_media_url": {
+      "type": "string",
+      "title": "Default Upstream Media URL",
+      "description": "Optional fallback URL when an entry has no explicit `-> https://...` target; leave empty to serve the built-in demo stream.",
+      "default": "",
+      "placeholder": "https://example.com/demo.mp4"
+    }
+  }
+}

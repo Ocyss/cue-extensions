@@ -1,0 +1,16 @@
+{
+  "extension": {
+    "name": "OMDb / IMDb",
+    "description": "官方 OMDb 刮削器，通过 IMDb ID 互补补充 IMDb / 烂番茄 / Metacritic 多维评分、获奖记录与票房信息。"
+  },
+  "config": {
+    "api_key": {
+      "title": "OMDb API Key",
+      "description": "从 omdbapi.com 获取的 API Key。"
+    },
+    "base_url": {
+      "title": "API 地址",
+      "description": "默认 https://www.omdbapi.com，使用反代时可自定义。"
+    }
+  }
+}

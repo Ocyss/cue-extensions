@@ -1,0 +1,28 @@
+{
+  "extension": {
+    "name": "TheTVDB",
+    "description": "官方 TheTVDB v4 刮削器，擅长完整剧集分集排期、未播出集预计日期、周更时间表及官方/DVD/绝对集数排序。"
+  },
+  "config": {
+    "api_key": {
+      "title": "TheTVDB v4 API Key",
+      "description": "在 TheTVDB 开发者后台申请的 v4 API Key。"
+    },
+    "pin": {
+      "title": "订阅者 PIN（可选）",
+      "description": "仅用户赞助型 Key 需要填写，普通项目 Key 可留空。"
+    },
+    "language": {
+      "title": "首选语言代码",
+      "description": "用于获取剧集名称与分集简介的三字母语言代码（如 zho / eng）。"
+    },
+    "episode_order": {
+      "title": "分集排序模式",
+      "description": "选择官方播出顺序（official）、DVD 顺序（dvd）或绝对集数顺序（absolute）。"
+    },
+    "base_url": {
+      "title": "API 反代地址",
+      "description": "默认 https://api4.thetvdb.com/v4，使用反代时可修改。"
+    }
+  }
+}

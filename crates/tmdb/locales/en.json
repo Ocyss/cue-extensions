@@ -1,0 +1,32 @@
+{
+  "extension": {
+    "name": "TMDB",
+    "description": "Official The Movie Database scraper supporting movies, TV series, clearlogos, ratings, and full season episode guides."
+  },
+  "charts": {
+    "popular_movies": "Popular Movies",
+    "popular_tv": "Popular TV Series"
+  },
+  "config": {
+    "api_key": {
+      "title": "API Key / Read Access Token",
+      "description": "Supports both TMDB v3 API Key and v4 Bearer JWT token (auto-detected)."
+    },
+    "language": {
+      "title": "Metadata Language",
+      "description": "Preferred language for titles, overviews, and episode guides."
+    },
+    "base_url": {
+      "title": "API Base URL",
+      "description": "Optional custom TMDB API reverse proxy base URL."
+    },
+    "image_base_url": {
+      "title": "Image Base URL",
+      "description": "Optional custom TMDB image CDN base URL."
+    },
+    "include_adult": {
+      "title": "Include Adult Results",
+      "description": "Include adult-flagged titles when searching TMDB."
+    }
+  }
+}

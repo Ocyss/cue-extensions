@@ -1,0 +1,20 @@
+{
+  "extension": {
+    "name": "AniList",
+    "description": "Official AniList GraphQL scraper excelling at anime metadata, English/Romaji/Native titles, scores, cover/banner art, voice actors, staff, MAL cross-IDs, and airing schedules."
+  },
+  "config": {
+    "access_token": {
+      "title": "Access Token (Optional)",
+      "description": "Optional AniList OAuth2 Bearer token; leave empty to use the public API."
+    },
+    "include_adult": {
+      "title": "Include Adult (18+) Entries",
+      "description": "Include 18+ adult-rated anime entries in search results."
+    },
+    "base_url": {
+      "title": "GraphQL Endpoint URL",
+      "description": "Default https://graphql.anilist.co."
+    }
+  }
+}

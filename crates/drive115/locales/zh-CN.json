@@ -1,0 +1,143 @@
+{
+  "extension": {
+    "name": "115 网盘",
+    "description": "官方维护的 115 网盘虚拟文件系统扩展，支持多账号实例、扫码登录、开放平台 OAuth、分片扁平扫描、增量事件监听与代理/直链播放。"
+  },
+  "config": {
+    "title": "115 网盘配置",
+    "description": "每个 115 账号可创建一个独立实例。支持 115 App 扫码登录、手动粘贴 Cookie 或 115 开放平台授权。",
+    "auth_mode": {
+      "title": "授权方式",
+      "description": "选择此 115 账号实例的登录鉴权方式。",
+      "options": {
+        "qr_cookie": "扫码登录（Cookie）",
+        "manual_cookie": "手动粘贴 Cookie",
+        "open_oauth": "115 开放平台（OAuth）"
+      }
+    },
+    "qr_app": {
+      "title": "扫码终端类型",
+      "description": "选择不同的终端类型可保持独立会话，避免与网页端互相踢下线。",
+      "options": {
+        "alipaymini": "支付宝小程序（推荐）",
+        "wechatmini": "微信小程序",
+        "web": "网页端",
+        "android": "Android 客户端",
+        "ios": "iOS 客户端",
+        "tv": "115 TV",
+        "linux": "115 Linux",
+        "mac": "115 macOS",
+        "windows": "115 Windows",
+        "qandroid": "115 Pad（Android）"
+      }
+    },
+    "qr_login": {
+      "title": "扫码登录 115",
+      "description": "点击生成二维码并使用 115 手机客户端扫码确认，登录成功后将自动回填 Cookie。",
+      "start_label": "获取登录二维码",
+      "retry_label": "重新获取二维码",
+      "cancel_label": "取消登录"
+    },
+    "cookie": {
+      "title": "115 Cookie",
+      "description": "扫码确认后自动填充，也可手动粘贴包含 UID、CID、SEID、KID 的 Cookie 字符串。",
+      "placeholder": "UID=...; CID=...; SEID=...; KID=..."
+    },
+    "open_client_id": {
+      "title": "开放平台 AppID (client_id)",
+      "description": "用于 115 开放平台设备码授权的 AppID。",
+      "placeholder": "10019xxxx"
+    },
+    "open_qr_login": {
+      "title": "开放平台扫码授权",
+      "description": "生成 115 开放平台 PKCE 设备码二维码，扫码确认后自动回填 Refresh Token。",
+      "start_label": "获取授权二维码",
+      "retry_label": "重新获取二维码",
+      "cancel_label": "取消授权"
+    },
+    "open_refresh_token": {
+      "title": "开放平台 Refresh Token",
+      "description": "扫码授权后自动填充，也可手动粘贴已有 refresh_token。"
+    },
+    "playback_mode": {
+      "title": "播放传输方式",
+      "description": "服务端代理会自动附带 115 所需的 User-Agent 与 CDN Cookie（Cookie 模式推荐）；302 重定向由播放器直连（适合开放平台模式）。",
+      "options": {
+        "proxy": "服务端代理转发（推荐）",
+        "redirect": "302 重定向直连"
+      }
+    },
+    "watch_mode": {
+      "title": "变更监听方式",
+      "description": "通过 115 生活事件流感知网盘增量变动，或关闭自动监听仅手动同步。",
+      "options": {
+        "life": "115 生活事件增量监听",
+        "off": "关闭自动监听（仅手动同步）"
+      }
+    },
+    "poll_interval_sec": {
+      "title": "轮询间隔（秒）",
+      "description": "增量事件检查周期（最低 10 秒，建议 60 秒及以上以避免触发风控）。"
+    },
+    "reconcile_interval_min": {
+      "title": "分片巡检间隔（分钟）",
+      "description": "按一级子目录分片执行扁平扫描兜底对账的间隔（用于补齐离线下载、回收站恢复等生活事件漏报）。填 0 表示关闭。"
+    },
+    "reconcile_pages_per_batch": {
+      "title": "单批巡检页数上限",
+      "description": "每次巡检最多扁平扫描的页数（每页最多 1150 个文件）；单分片未扫完时仅触发新建/移动，100% 扫完并核验后才触发删除。"
+    },
+    "read_only": {
+      "title": "只读保护模式",
+      "description": "开启后禁止所有远端写操作（新建目录、移动、重命名、删除），保护云端文件安全。"
+    },
+    "user_agent": {
+      "title": "User-Agent",
+      "description": "获取直链与播放媒体时必须保持一致。"
+    }
+  },
+  "validate": {
+    "cookie_ok": "Cookie 格式有效（已识别 UID %{uid}）。",
+    "open_appid_hint": "开放平台模式需要已有 AppID 或 refresh_token；如未申请到 AppID，建议切换为「扫码登录（Cookie）」。",
+    "open_no_life": "115 开放平台不提供生活事件流，日常增量同步将自动依赖下方的「分片巡检」兜底任务。",
+    "reconcile_off": "已关闭后台分片巡检，投影库仅依赖 115 生活事件与手动同步更新。",
+    "reconcile_off_open": "已关闭后台分片巡检且开放平台无生活事件流，投影库将仅在手动点击同步时更新。",
+    "reconcile_eta_known": "当前共 %{projections} 个投影、%{partitions} 个子目录分片、%{files} 个文件（约 %{pages} 页，按每批 %{pages_per_batch} 页共 %{batches} 批）；每 %{interval} 分钟扫 1 批，预计约 %{eta} 滚完全库（若希望每天约滚完 1 次，建议间隔设为 %{daily_rec} 分钟）。",
+    "reconcile_eta_aggressive": "当前巡检偏频繁：%{partitions} 个分片共 %{batches} 批，每 %{interval} 分钟扫 %{pages_per_batch} 页（预计 %{eta} 滚完一轮）。建议调大至约 %{daily_rec} 分钟（每天滚完 1 次）以降低风控压力。",
+    "reconcile_eta_pending": "完成首次全量扫描后，将按每 %{interval} 分钟最多扁平扫描 %{pages_per_batch} 页执行分片巡检，并在此自动显示按实际文件数估算的全库滚动耗时。",
+    "poll_too_fast": "生活事件轮询间隔低于 30 秒会增加接口请求频率，长期运行建议设为 60 秒及以上。"
+  },
+  "auth": {
+    "scan_prompt": "请使用 115 App 扫码登录",
+    "scan_detail": "当前登录终端：%{app}，等待扫码...",
+    "open_scan_detail": "开放平台 AppID：%{client_id}，请使用 115 App 扫码并确认授权。",
+    "scanned": "已扫码，请在手机上确认",
+    "scanned_detail": "已检测到扫码，请在 115 手机客户端点击「确认登录」。",
+    "success": "登录成功",
+    "success_cookie_detail": "已自动回填 Cookie 到表单中，请点击下方「验证并启用」完成配置。",
+    "success_open_detail": "已获取开放平台令牌并回填到表单，请点击下方「验证并启用」完成配置。",
+    "expired": "二维码已过期",
+    "expired_detail": "请点击「重新获取二维码」继续登录。",
+    "canceled": "已取消登录",
+    "canceled_detail": "您已在手机端取消了本次登录确认。"
+  },
+  "health": {
+    "ok_cookie": "已连接 115 网盘（UID %{uid}，已用 %{used} / %{total}）",
+    "ok_cookie_basic": "已连接 115 网盘（UID %{uid}）",
+    "ok_open": "已连接 115 开放平台（%{user}，已用 %{used} / %{total}）",
+    "ok_open_basic": "已连接 115 开放平台（%{user}）"
+  },
+  "error": {
+    "missing_cookie": "缺少 115 Cookie，请先扫码登录或手动粘贴 Cookie。",
+    "invalid_cookie": "115 Cookie 格式无效：必须包含 UID、CID 和 SEID 字段。",
+    "missing_client_id": "请先填写 115 开放平台 AppID (client_id)。",
+    "missing_refresh_token": "缺少开放平台 Refresh Token，请先扫码授权或手动粘贴。",
+    "auth_expired": "115 登录凭证已失效或未授权，请重新登录。",
+    "rate_limited": "触发 115 接口频控或风控验证，请稍后重试。",
+    "read_only": "当前 115 实例已启用只读模式，禁止写操作。",
+    "not_found": "未找到 115 条目：%{target}",
+    "open_not_supported": "当前授权模式不支持此操作。",
+    "invalid_session": "登录会话无效或已损坏，请重新获取二维码。",
+    "api_failed": "115 接口返回错误：%{detail}"
+  }
+}

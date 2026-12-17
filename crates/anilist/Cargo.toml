@@ -1,0 +1,42 @@
+[package]
+name = "cue-scraper-anilist"
+version = "0.1.0"
+edition = "2024"
+authors = ["Cue Team"]
+description = "Official AniList GraphQL v2 metadata scraper extension for Cue (anime titles, scores, cover/banner art, voice actors, staff, and airing schedules)"
+license = "MIT"
+repository = "https://github.com/Ocyss/cue"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+cue-extension-sdk = { path = "../../../crates/cue-extension-sdk", features = ["scraper"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[package.metadata.cue]
+id = "cue.scraper.anilist"
+default-locale = "en"
+multi-instance = false
+
+[package.metadata.cue.compatibility]
+min-server-version = "0.1.0"
+
+[package.metadata.cue.scraper]
+supported-kinds = ["tv", "movie"]
+provides = ["base", "artwork", "ratings", "episode_guide", "schedule", "custom"]
+search-external-id = "anilist"
+lookup-external-ids = ["anilist", "mal"]
+
+[package.metadata.cue.permissions]
+allowed-hosts = ["graphql.anilist.co", "s4.anilist.co"]
+
+[package.metadata.cue.http.rules.api]
+hosts = ["graphql.anilist.co"]
+scope = "global"
+max-concurrency = 2
+min-interval-ms = 500
+jitter-ms = 0
+max-requests-per-minute = 30
+circuit-breaker-statuses = [429]

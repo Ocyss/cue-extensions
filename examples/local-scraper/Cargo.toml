@@ -1,0 +1,30 @@
+[package]
+name = "cue-example-local-scraper"
+version = "0.1.0"
+edition = "2024"
+authors = ["Cue Team"]
+description = "Example Cue scraper extension with local rules and test media catalog"
+license = "MIT"
+repository = "https://github.com/Ocyss/cue-extensions"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+cue-extension-sdk = { path = "../../../crates/cue-extension-sdk", features = ["scraper"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[package.metadata.cue]
+id = "cue.example.local-scraper"
+default-locale = "en"
+multi-instance = false
+
+[package.metadata.cue.scraper]
+supported-kinds = ["movie", "tv"]
+provides = ["base", "episode_guide"]
+lookup-external-ids = ["local_mock", "tmdb", "imdb", "douban"]
+search-external-id = "local_mock"
+
+[package.metadata.cue.compatibility]
+min-server-version = "0.1.0"

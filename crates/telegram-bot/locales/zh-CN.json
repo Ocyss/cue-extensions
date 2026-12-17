@@ -1,0 +1,28 @@
+{
+  "extension": {
+    "name": "Telegram 机器人",
+    "description": "官方 Telegram 机器人扩展，支持长轮询与 Webhook、封面图推送、富文本卡片、内联操作按钮与命令菜单。"
+  },
+  "config": {
+    "bot_token": {
+      "title": "Bot Token",
+      "description": "从 @BotFather 获取的机器人 Token。"
+    },
+    "mode": {
+      "title": "消息接收模式",
+      "description": "长轮询（long_poll）无需公网地址即可在内网使用；Webhook 回调地址为 /webhooks/bot/{instance_id}。"
+    },
+    "default_chat_ids": {
+      "title": "默认推送会话 ID",
+      "description": "逗号分隔的 Chat ID 列表。向机器人发送 /id 即可查看当前会话 ID。"
+    },
+    "webhook_secret": {
+      "title": "Webhook 密钥",
+      "description": "Webhook 模式下用于校验 X-Telegram-Bot-Api-Secret-Token 请求头（可选）。"
+    },
+    "api_base_url": {
+      "title": "API 基础地址",
+      "description": "默认 https://api.telegram.org，仅在使用反代时修改。"
+    }
+  }
+}

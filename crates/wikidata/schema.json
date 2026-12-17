@@ -1,0 +1,14 @@
+{
+  "type": "object",
+  "properties": {
+    "maxlag": {
+      "type": "integer",
+      "title": "Max lag (seconds)",
+      "description": "Wikidata may defer requests when its lag exceeds this threshold. Wikimedia recommends 5 seconds. Higher values put more load on busy servers.",
+      "minimum": 1,
+      "maximum": 60,
+      "default": 10
+    }
+  },
+  "additionalProperties": false
+}

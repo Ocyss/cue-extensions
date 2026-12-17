@@ -1,0 +1,154 @@
+{
+  "extension": {
+    "name": "Douban",
+    "description": "Official Douban extension supporting movie & TV metadata scraping, ratings, on-demand episode info, public charts, and read-only wishlist sync."
+  },
+  "wishlist": {
+    "disabled": "Douban wishlist sync is disabled.",
+    "mappings": "No valid wishlist user mappings.",
+    "cron": "Enter a five-field UTC cron expression.",
+    "summary": "Douban wishlist: %{users} user mappings processed, %{lists} lists fetched, %{requests} requests and %{follows} follows succeeded. Failed actions: %{actions}; failed lists: %{fetches}; state errors: %{states}; unsupported entries skipped: %{skipped}.",
+    "login": "Sign in to Douban again. %{summary}",
+    "limited": "Douban rate limit reached. %{summary}",
+    "incomplete": "Could not read a complete wishlist window. %{summary}",
+    "health_error": "Could not reach the Douban public chart.",
+    "cookie": "Douban API reachable (Cookie configured).",
+    "anonymous": "Douban API reachable (anonymous)."
+  },
+  "charts": {
+    "movie_top250": {
+      "title": "Douban Movie Top 250",
+      "description": "All-time highest rated movies on Douban."
+    },
+    "movie_weekly_best": {
+      "title": "Weekly Top Movies",
+      "description": "Douban weekly acclaimed movies chart."
+    },
+    "movie_real_time_hotest": {
+      "title": "Real-Time Hot Movies",
+      "description": "Trending movies on Douban right now."
+    },
+    "movie_hot_gaia": {
+      "title": "Popular Movies",
+      "description": "Currently popular movies on Douban."
+    },
+    "movie_showing": {
+      "title": "Now Playing in Theaters",
+      "description": "Movies currently showing in cinemas."
+    },
+    "tv_chinese_best_weekly": {
+      "title": "Weekly Top Chinese TV",
+      "description": "Douban weekly acclaimed Chinese TV series."
+    },
+    "tv_global_best_weekly": {
+      "title": "Weekly Top Global TV",
+      "description": "Douban weekly acclaimed international TV series."
+    },
+    "tv_real_time_hotest": {
+      "title": "Real-Time Hot TV",
+      "description": "Trending TV series on Douban right now."
+    },
+    "tv_hot": {
+      "title": "Popular TV Series",
+      "description": "Currently popular TV series on Douban."
+    },
+    "tv_animation": {
+      "title": "Popular Anime & Animation",
+      "description": "Currently popular animated series on Douban."
+    },
+    "show_chinese_best_weekly": {
+      "title": "Weekly Top Chinese Variety",
+      "description": "Douban weekly acclaimed Chinese variety shows."
+    },
+    "show_global_best_weekly": {
+      "title": "Weekly Top Global Variety",
+      "description": "Douban weekly acclaimed international variety shows."
+    },
+    "show_hot": {
+      "title": "Popular Variety Shows",
+      "description": "Currently popular variety shows on Douban."
+    },
+    "subject_real_time_hotest": {
+      "title": "Real-Time Hot Movies & TV",
+      "description": "Combined real-time trending movies and TV series on Douban."
+    },
+    "recent_hot_movie_top_rated": {
+      "title": "High-Rated Movies",
+      "description": "Douban high-rated movies category feed."
+    },
+    "recent_hot_movie_hidden_gem": {
+      "title": "Hidden Gem Movies",
+      "description": "Underrated and niche acclaimed movies on Douban."
+    },
+    "recent_hot_tv_domestic": {
+      "title": "Popular Chinese Dramas",
+      "description": "Recent hot Chinese TV dramas on Douban."
+    },
+    "recent_hot_tv_american": {
+      "title": "Popular US TV Series",
+      "description": "Recent hot American TV series on Douban."
+    },
+    "recent_hot_tv_japanese": {
+      "title": "Popular Japanese Dramas",
+      "description": "Recent hot Japanese TV dramas on Douban."
+    },
+    "recent_hot_tv_korean": {
+      "title": "Popular Korean Dramas",
+      "description": "Recent hot Korean TV dramas on Douban."
+    },
+    "recent_hot_tv_documentary": {
+      "title": "Popular Documentaries",
+      "description": "Recent hot documentaries on Douban."
+    }
+  },
+  "config": {
+    "cookie": {
+      "title": "Admin Cookie (Optional)",
+      "description": "Full Douban Cookie header string. Leave empty for anonymous public metadata and charts. Sent only to m.douban.com and movie.douban.com.",
+      "placeholder": "bid=...; dbcl2=...; ck=..."
+    },
+    "user_agent": {
+      "title": "Custom User-Agent",
+      "description": "User-Agent header sent to Douban API endpoints.",
+      "placeholder": "Mozilla/5.0 ..."
+    },
+    "enable_desktop_fallback": {
+      "title": "Enable desktop fallback",
+      "description": "If Rexxar fails, try desktop JSON suggestions or summaries. Only request the subject HTML if the summary fails or lacks usable data. Login requirements, security checks and rate limits stop fallback."
+    },
+    "wish_sync_enabled": {
+      "title": "Enable Read-Only Wishlist Sync",
+      "description": "Read Douban wishlists and apply the selected Cue actions without automatically cancelling them."
+    },
+    "wish_sync_cron": {
+      "title": "Wishlist Schedule (UTC)",
+      "description": "Five-field cron, e.g. 0 2 * * * for 02:00 UTC daily. Leave blank for manual runs only."
+    },
+    "user_mappings": {
+      "title": "User ID Mappings",
+      "description": "One mapping per line: cue_user_id=douban_uid (lines starting with # are ignored). Multiple Cue users can share one Douban UID.",
+      "placeholder": "1=12345678\n2=87654321"
+    },
+    "wish_sync_initial_mode": {
+      "title": "Initial Wishlist Sync Mode",
+      "description": "Control how existing wishlist items are handled on the first sync for a user mapping.",
+      "options": {
+        "baseline_only": "Build Baseline Only (Recommended)",
+        "sync_existing": "Sync Existing Items in Range"
+      }
+    },
+    "wish_sync_actions": {
+      "title": "Wishlist Sync Actions",
+      "description": "Request only by default. Only TV shows can be followed; follow-only skips movies.",
+      "options": {
+        "follow_and_request": "Follow and Request",
+        "follow_only": "Follow Only",
+        "request_only": "Request Only"
+      }
+    },
+    "wish_sync_max_pages": {
+      "title": "Max Pages Per Sync",
+      "description": "Read the newest pages each run (20 entries per page). Reaching the limit establishes the baseline; older pages are not backfilled."
+    }
+  }
+}

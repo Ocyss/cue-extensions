@@ -1,0 +1,44 @@
+{
+  "type": "object",
+  "title": "Telegram Bot Configuration",
+  "description": "Configure a Telegram Bot created via @BotFather for media notifications and commands.",
+  "required": ["bot_token"],
+  "properties": {
+    "bot_token": {
+      "type": "string",
+      "title": "Bot Token",
+      "description": "Token obtained from @BotFather.",
+      "format": "password",
+      "minLength": 1,
+      "placeholder": "123456789:AA..."
+    },
+    "mode": {
+      "type": "string",
+      "title": "Receive Mode",
+      "description": "Long Polling requires no public URL; Webhook receives POSTs at /webhooks/bot/{instance_id}.",
+      "enum": ["long_poll", "webhook"],
+      "default": "long_poll"
+    },
+    "default_chat_ids": {
+      "type": "string",
+      "title": "Default Notification Chat IDs",
+      "description": "Comma-separated chat IDs for proactive notifications. Send /id to the bot to get your chat ID.",
+      "default": "",
+      "placeholder": "123456789,-100987654321"
+    },
+    "webhook_secret": {
+      "type": "string",
+      "title": "Webhook Secret Token",
+      "description": "Optional secret verified against X-Telegram-Bot-Api-Secret-Token in Webhook mode.",
+      "format": "password",
+      "default": ""
+    },
+    "api_base_url": {
+      "type": "string",
+      "title": "API Base URL",
+      "description": "Default https://api.telegram.org; override only for a custom Bot API mirror.",
+      "default": "https://api.telegram.org",
+      "placeholder": "https://api.telegram.org"
+    }
+  }
+}

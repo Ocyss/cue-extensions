@@ -1,0 +1,32 @@
+{
+  "extension": {
+    "name": "TMDB",
+    "description": "官方 The Movie Database 刮削器，支持电影、剧集、季集排期、连载状态、海报/背景/Logo 与跨库 ID（IMDb/TVDB）反查。"
+  },
+  "charts": {
+    "popular_movies": "热门电影",
+    "popular_tv": "热门剧集"
+  },
+  "config": {
+    "api_key": {
+      "title": "API Key / 读取令牌",
+      "description": "支持 TMDB v3 API Key 或 v4 Bearer Token（自动识别）。"
+    },
+    "language": {
+      "title": "首选元数据语言",
+      "description": "标题、简介与分集指南优先使用的语言代码。"
+    },
+    "base_url": {
+      "title": "API 反代地址",
+      "description": "默认 https://api.themoviedb.org/3，使用反代时可自定义。"
+    },
+    "image_base_url": {
+      "title": "图片 CDN 地址",
+      "description": "默认 https://image.tmdb.org/t/p，用于拼接海报与剧照 URL。"
+    },
+    "include_adult": {
+      "title": "搜索包含成人内容",
+      "description": "搜索 TMDB 时是否包含标记为成人的条目。"
+    }
+  }
+}

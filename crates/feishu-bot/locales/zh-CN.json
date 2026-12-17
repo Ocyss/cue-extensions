@@ -1,0 +1,32 @@
+{
+  "extension": {
+    "name": "飞书 / Lark 机器人",
+    "description": "官方飞书机器人扩展，支持 WS 长连接与 Webhook、封面图自动上传、交互式卡片消息、操作按钮与命令。"
+  },
+  "config": {
+    "app_id": {
+      "title": "App ID",
+      "description": "飞书开放平台自建应用的 App ID。"
+    },
+    "app_secret": {
+      "title": "App Secret",
+      "description": "飞书开放平台自建应用的 App Secret。"
+    },
+    "mode": {
+      "title": "事件接收模式",
+      "description": "WebSocket 长连接无需公网地址即可在内网使用；Webhook 回调地址为 /webhooks/bot/{instance_id}。"
+    },
+    "default_chat_ids": {
+      "title": "默认推送目标",
+      "description": "逗号分隔的群聊 chat_id（oc_...）或用户 open_id（ou_...）。向机器人发送 /id 即可查看当前会话 ID。"
+    },
+    "verification_token": {
+      "title": "Verification Token",
+      "description": "Webhook 模式下用于校验回调 Token（可选）。"
+    },
+    "api_base_url": {
+      "title": "API 基础地址",
+      "description": "飞书国内版使用 https://open.feishu.cn，海外 Lark 使用 https://open.larksuite.com。"
+    }
+  }
+}

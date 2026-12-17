@@ -1,0 +1,139 @@
+{
+  "type": "object",
+  "title": "Local Rule Scraper Configuration",
+  "description": "Matches in order: explicit external ID -> custom keyword rules -> built-in catalog fuzzy match -> procedural fallback.",
+  "required": ["preferred_language", "min_score"],
+  "properties": {
+    "preferred_language": {
+      "type": "string",
+      "title": "Preferred Metadata Language",
+      "description": "Preferred language for titles and plots returned from the built-in catalog.",
+      "enum": ["zh-CN", "en-US"],
+      "x-enum-labels": {
+        "zh-CN": "简体中文 (zh-CN)",
+        "en-US": "English (en-US)"
+      },
+      "default": "zh-CN"
+    },
+    "min_score": {
+      "type": "number",
+      "title": "Minimum Catalog Match Score",
+      "description": "Fuzzy match threshold for the built-in catalog (0 ~ 1; does not affect custom keyword rules).",
+      "minimum": 0,
+      "maximum": 1,
+      "default": 0.55
+    },
+    "enable_procedural_fallback": {
+      "type": "boolean",
+      "title": "Enable Procedural Fallback",
+      "description": "Synthesize placeholder metadata from filename keywords when no custom rule or catalog entry matches.",
+      "default": true
+    },
+    "custom_rules": {
+      "type": "array",
+      "title": "Custom Metadata Rules",
+      "description": "Checked in order: if the filename or parsed title contains the keyword (case-insensitive), returns this rule's metadata.",
+      "default": [
+        {
+          "contains": "流浪地球2",
+          "kind": "movie",
+          "title": "流浪地球2",
+          "year": 2023,
+          "genres": ["科幻", "冒险"],
+          "countries": ["CN"],
+          "language": "zh",
+          "plot": "太阳即将毁灭，人类在地球表面建造出巨大的推进器，寻找新的家园。"
+        },
+        {
+          "contains": "庆余年",
+          "kind": "tv",
+          "title": "庆余年",
+          "year": 2019,
+          "genres": ["剧情", "奇幻", "动作"],
+          "countries": ["CN"],
+          "language": "zh",
+          "plot": "身世神秘的少年范闲历经家族、江湖与庙堂的种种考验，探寻身世之谜。"
+        }
+      ],
+      "items": {
+        "type": "object",
+        "title": "Metadata Rule",
+        "required": ["contains", "title"],
+        "properties": {
+          "contains": {
+            "type": "string",
+            "title": "Match Keyword",
+            "description": "Case-insensitive substring matched against filename or title.",
+            "minLength": 1,
+            "placeholder": "e.g. 流浪地球2"
+          },
+          "kind": {
+            "type": "string",
+            "title": "Media Kind",
+            "description": "auto infers from parsed filename (S1E2 etc. treated as TV).",
+            "enum": ["auto", "movie", "tv"],
+            "x-enum-labels": {
+              "auto": "Auto",
+              "movie": "Movie",
+              "tv": "TV Series"
+            },
+            "default": "auto"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title",
+            "description": "Canonical title written to library and organize templates.",
+            "minLength": 1,
+            "placeholder": "e.g. 流浪地球2"
+          },
+          "year": {
+            "type": "integer",
+            "title": "Release Year",
+            "description": "Used in naming templates and year rules.",
+            "minimum": 1900,
+            "maximum": 2100
+          },
+          "genres": {
+            "type": "array",
+            "title": "Genres",
+            "description": "Standard Chinese or English genre names.",
+            "items": { "type": "string" },
+            "default": []
+          },
+          "content_rating": {
+            "type": "string",
+            "title": "Content Rating",
+            "description": "Optional, e.g. PG-13, R, NC-17, TV-MA, R18.",
+            "placeholder": "e.g. R18"
+          },
+          "tags": {
+            "type": "array",
+            "title": "Metadata Tags",
+            "description": "Custom metadata tags (e.g. 18+, 4k) usable in organize rules.",
+            "items": { "type": "string" },
+            "default": []
+          },
+          "countries": {
+            "type": "array",
+            "title": "Countries",
+            "description": "Two-letter ISO country codes (CN, US, JP, KR, HK, TW).",
+            "items": { "type": "string" },
+            "default": []
+          },
+          "language": {
+            "type": "string",
+            "title": "Original Language",
+            "description": "ISO language code (zh, en, ja, ko).",
+            "placeholder": "zh"
+          },
+          "plot": {
+            "type": "string",
+            "title": "Plot",
+            "description": "Optional synopsis displayed in details and NFO.",
+            "placeholder": "Optional plot summary"
+          }
+        }
+      }
+    }
+  }
+}

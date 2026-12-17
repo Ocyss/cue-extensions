@@ -1,0 +1,78 @@
+[package]
+name = "cue-scraper-wikidata"
+version = "0.1.0"
+edition = "2024"
+authors = ["Cue Team"]
+description = "Official Wikidata media and person metadata and identity resolver for Cue"
+license = "MIT"
+repository = "https://github.com/Ocyss/cue"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+cue-extension-sdk = { path = "../../../crates/cue-extension-sdk", features = ["scraper", "person-scraper", "identity"] }
+serde_json = "1"
+
+[package.metadata.cue]
+id = "cue.scraper.wikidata"
+default-locale = "en"
+multi-instance = false
+
+[package.metadata.cue.compatibility]
+min-server-version = "0.1.0"
+
+[package.metadata.cue.scraper]
+supported-kinds = ["movie", "tv"]
+provides = ["base", "artwork", "custom"]
+search-external-id = "wikidata"
+lookup-external-ids = ["wikidata", "imdb", "tmdb", "tvdb", "douban", "bangumi", "anilist", "mal", "anidb"]
+
+[package.metadata.cue.person]
+lookup-external-ids = ["wikidata", "imdb", "tmdb", "tvdb", "douban", "bangumi", "anilist", "mal", "anidb", "douban_personage"]
+
+[package.metadata.cue.identity.movie]
+wikidata = ["imdb", "tmdb", "tvdb", "douban", "bangumi", "anilist", "mal", "anidb"]
+imdb = ["wikidata", "tmdb", "tvdb", "douban", "bangumi", "anilist", "mal", "anidb"]
+tmdb = ["wikidata", "imdb", "tvdb", "douban", "bangumi", "anilist", "mal", "anidb"]
+tvdb = ["wikidata", "imdb", "tmdb", "douban", "bangumi", "anilist", "mal", "anidb"]
+douban = ["wikidata", "imdb", "tmdb", "tvdb", "bangumi", "anilist", "mal", "anidb"]
+bangumi = ["wikidata", "imdb", "tmdb", "tvdb", "douban", "anilist", "mal", "anidb"]
+anilist = ["wikidata", "imdb", "tmdb", "tvdb", "douban", "bangumi", "mal", "anidb"]
+mal = ["wikidata", "imdb", "tmdb", "tvdb", "douban", "bangumi", "anilist", "anidb"]
+anidb = ["wikidata", "imdb", "tmdb", "tvdb", "douban", "bangumi", "anilist", "mal"]
+
+[package.metadata.cue.identity.tv]
+wikidata = ["imdb", "tmdb", "tvdb", "douban", "bangumi", "anilist", "mal", "anidb"]
+imdb = ["wikidata", "tmdb", "tvdb", "douban", "bangumi", "anilist", "mal", "anidb"]
+tmdb = ["wikidata", "imdb", "tvdb", "douban", "bangumi", "anilist", "mal", "anidb"]
+tvdb = ["wikidata", "imdb", "tmdb", "douban", "bangumi", "anilist", "mal", "anidb"]
+douban = ["wikidata", "imdb", "tmdb", "tvdb", "bangumi", "anilist", "mal", "anidb"]
+bangumi = ["wikidata", "imdb", "tmdb", "tvdb", "douban", "anilist", "mal", "anidb"]
+anilist = ["wikidata", "imdb", "tmdb", "tvdb", "douban", "bangumi", "mal", "anidb"]
+mal = ["wikidata", "imdb", "tmdb", "tvdb", "douban", "bangumi", "anilist", "anidb"]
+anidb = ["wikidata", "imdb", "tmdb", "tvdb", "douban", "bangumi", "anilist", "mal"]
+
+[package.metadata.cue.identity.person]
+wikidata = ["imdb", "tmdb", "tvdb", "douban", "bangumi", "anilist", "mal", "anidb", "douban_personage"]
+imdb = ["wikidata", "tmdb", "tvdb", "douban", "bangumi", "anilist", "mal", "anidb", "douban_personage"]
+tmdb = ["wikidata", "imdb", "tvdb", "douban", "bangumi", "anilist", "mal", "anidb", "douban_personage"]
+tvdb = ["wikidata", "imdb", "tmdb", "douban", "bangumi", "anilist", "mal", "anidb", "douban_personage"]
+douban_personage = ["wikidata", "imdb", "tmdb", "tvdb", "douban", "bangumi", "anilist", "mal", "anidb"]
+douban = ["wikidata", "imdb", "tmdb", "tvdb", "bangumi", "anilist", "mal", "anidb", "douban_personage"]
+bangumi = ["wikidata", "imdb", "tmdb", "tvdb", "douban", "anilist", "mal", "anidb", "douban_personage"]
+anilist = ["wikidata", "imdb", "tmdb", "tvdb", "douban", "bangumi", "mal", "anidb", "douban_personage"]
+mal = ["wikidata", "imdb", "tmdb", "tvdb", "douban", "bangumi", "anilist", "anidb", "douban_personage"]
+anidb = ["wikidata", "imdb", "tmdb", "tvdb", "douban", "bangumi", "anilist", "mal", "douban_personage"]
+
+[package.metadata.cue.permissions]
+allowed-hosts = ["www.wikidata.org", "commons.wikimedia.org", "upload.wikimedia.org"]
+
+[package.metadata.cue.http.rules.api]
+hosts = ["www.wikidata.org"]
+scope = "global"
+max-concurrency = 1
+min-interval-ms = 500
+jitter-ms = 100
+max-requests-per-minute = 60
+circuit-breaker-statuses = [429, 503]

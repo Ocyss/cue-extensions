@@ -1,0 +1,177 @@
+{
+  "type": "object",
+  "title": "115 Cloud Drive",
+  "description": "Mount and manage 115 Cloud Drive as a Cue virtual filesystem with QR code login, manual Cookie, or official Open OAuth.",
+  "required": ["auth_mode"],
+  "x-cue-validate": {
+    "route": "config/validate",
+    "fields": [
+      "auth_mode",
+      "cookie",
+      "open_client_id",
+      "open_refresh_token",
+      "watch_mode",
+      "poll_interval_sec",
+      "reconcile_interval_min",
+      "reconcile_pages_per_batch"
+    ],
+    "on_open": true,
+    "debounce_ms": 350
+  },
+  "properties": {
+    "auth_mode": {
+      "type": "string",
+      "title": "Authentication Mode",
+      "description": "Choose how to authorize this 115 account instance.",
+      "enum": ["qr_cookie", "manual_cookie", "open_oauth"],
+      "default": "qr_cookie"
+    },
+    "qr_app": {
+      "type": "string",
+      "title": "QR Login Terminal",
+      "description": "Terminal profile for QR login (different profiles allow independent concurrent sessions).",
+      "enum": [
+        "alipaymini",
+        "wechatmini",
+        "web",
+        "android",
+        "ios",
+        "tv",
+        "linux",
+        "mac",
+        "windows",
+        "qandroid"
+      ],
+      "default": "alipaymini",
+      "x-cue-visible-when": {
+        "field": "auth_mode",
+        "equals": "qr_cookie"
+      }
+    },
+    "qr_login": {
+      "type": "null",
+      "title": "Scan QR Code to Sign In",
+      "description": "Open the 115 mobile app and scan the QR code. Credentials will be filled automatically once confirmed.",
+      "x-cue-widget": "action",
+      "x-cue-ephemeral": true,
+      "x-cue-visible-when": {
+        "field": "auth_mode",
+        "equals": "qr_cookie"
+      },
+      "x-cue-action": {
+        "start_route": "auth/qr/start",
+        "poll_route": "auth/qr/poll",
+        "send_fields": ["qr_app"],
+        "poll_interval_ms": 1500
+      }
+    },
+    "cookie": {
+      "type": "string",
+      "format": "textarea",
+      "writeOnly": true,
+      "title": "115 Cookie",
+      "description": "Filled automatically after QR login, or paste UID=...; CID=...; SEID=...; KID=... manually.",
+      "placeholder": "UID=...; CID=...; SEID=...; KID=...",
+      "x-cue-visible-when": {
+        "field": "auth_mode",
+        "in": ["qr_cookie", "manual_cookie"]
+      }
+    },
+    "open_client_id": {
+      "type": "string",
+      "title": "Open App ID (client_id)",
+      "description": "Your 115 Open Platform AppID used for Device Code OAuth.",
+      "placeholder": "10019xxxx",
+      "x-cue-visible-when": {
+        "field": "auth_mode",
+        "equals": "open_oauth"
+      }
+    },
+    "open_qr_login": {
+      "type": "null",
+      "title": "Open Platform QR Authorization",
+      "description": "Authorize via 115 Open Platform PKCE Device Code flow. Refresh token will be filled automatically.",
+      "x-cue-widget": "action",
+      "x-cue-ephemeral": true,
+      "x-cue-visible-when": {
+        "field": "auth_mode",
+        "equals": "open_oauth"
+      },
+      "x-cue-action": {
+        "start_route": "auth/open/start",
+        "poll_route": "auth/open/poll",
+        "send_fields": ["open_client_id"],
+        "poll_interval_ms": 2000
+      }
+    },
+    "open_refresh_token": {
+      "type": "string",
+      "format": "password",
+      "writeOnly": true,
+      "title": "Open Refresh Token",
+      "description": "Filled automatically after Open QR authorization, or paste an existing refresh_token.",
+      "x-cue-visible-when": {
+        "field": "auth_mode",
+        "equals": "open_oauth"
+      }
+    },
+    "playback_mode": {
+      "type": "string",
+      "title": "Playback Delivery",
+      "description": "Server Proxy attaches the required User-Agent and CDN cookies automatically (recommended for Cookie mode). 302 Redirect lets clients connect directly (best for Open OAuth).",
+      "enum": ["proxy", "redirect"],
+      "default": "proxy"
+    },
+    "watch_mode": {
+      "type": "string",
+      "title": "Change Watching",
+      "description": "Use 115 life behavior stream for incremental updates, or turn off to sync manually.",
+      "enum": ["life", "off"],
+      "default": "life",
+      "x-cue-section": "task"
+    },
+    "poll_interval_sec": {
+      "type": "integer",
+      "title": "Poll Interval (seconds)",
+      "description": "Interval between incremental change checks when Change Watching is enabled (recommended >= 30s to avoid rate limits).",
+      "minimum": 10,
+      "maximum": 3600,
+      "default": 60,
+      "x-cue-section": "task",
+      "x-cue-visible-when": {
+        "field": "watch_mode",
+        "equals": "life"
+      }
+    },
+    "reconcile_interval_min": {
+      "type": "integer",
+      "title": "Background Reconcile Interval (minutes)",
+      "description": "Interval between partitioned flat-scan batches to catch missed events (e.g. offline downloads or recycle-bin restores). Set to 0 to disable.",
+      "minimum": 0,
+      "maximum": 10080,
+      "default": 15,
+      "x-cue-section": "task"
+    },
+    "reconcile_pages_per_batch": {
+      "type": "integer",
+      "title": "Reconcile Pages per Batch",
+      "description": "Maximum flat-scan pages (up to 1,150 files/page) processed per reconcile wake-up before pausing to avoid request bursts.",
+      "minimum": 1,
+      "maximum": 50,
+      "default": 3,
+      "x-cue-section": "task"
+    },
+    "read_only": {
+      "type": "boolean",
+      "title": "Read-only Mode",
+      "description": "Block all remote mutations (mkdir, move, rename, delete) to protect cloud files.",
+      "default": false
+    },
+    "user_agent": {
+      "type": "string",
+      "title": "User-Agent",
+      "description": "Must stay consistent between download-link requests and media playback.",
+      "default": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36 115Browser/27.0.5.7"
+    }
+  }
+}

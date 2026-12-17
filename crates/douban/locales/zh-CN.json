@@ -1,0 +1,154 @@
+{
+  "extension": {
+    "name": "豆瓣",
+    "description": "官方豆瓣影视扩展，支持电影与剧集元数据刮削、评分、按需分集简介、公共榜单及只读想看同步。"
+  },
+  "wishlist": {
+    "disabled": "豆瓣想看同步未启用。",
+    "mappings": "没有有效的想看用户映射。",
+    "cron": "请输入 UTC 五段 cron 表达式。",
+    "summary": "豆瓣想看：已处理 %{users} 条用户映射，获取 %{lists} 个列表，请求成功 %{requests} 次，追更成功 %{follows} 次。动作失败 %{actions} 次，列表获取失败 %{fetches} 次，状态错误 %{states} 次，跳过不支持的条目 %{skipped} 个。",
+    "login": "请重新登录豆瓣。%{summary}",
+    "limited": "豆瓣请求已被限流。%{summary}",
+    "incomplete": "未能完整读取设定范围内的想看列表。%{summary}",
+    "health_error": "无法访问豆瓣公开榜单。",
+    "cookie": "豆瓣接口可访问（已配置 Cookie）。",
+    "anonymous": "豆瓣接口可访问（匿名）。"
+  },
+  "charts": {
+    "movie_top250": {
+      "title": "豆瓣电影 Top 250",
+      "description": "豆瓣电影经典高分 Top 250 榜单。"
+    },
+    "movie_weekly_best": {
+      "title": "一周口碑电影榜",
+      "description": "豆瓣每周口碑电影榜单。"
+    },
+    "movie_real_time_hotest": {
+      "title": "电影实时热门榜",
+      "description": "豆瓣当前实时热门电影榜单。"
+    },
+    "movie_hot_gaia": {
+      "title": "热门电影",
+      "description": "豆瓣近期热门电影推荐。"
+    },
+    "movie_showing": {
+      "title": "正在热映",
+      "description": "院线正在上映的电影列表。"
+    },
+    "tv_chinese_best_weekly": {
+      "title": "华语口碑剧集榜",
+      "description": "豆瓣每周华语口碑剧集榜单。"
+    },
+    "tv_global_best_weekly": {
+      "title": "全球口碑剧集榜",
+      "description": "豆瓣每周全球口碑剧集榜单。"
+    },
+    "tv_real_time_hotest": {
+      "title": "剧集实时热门榜",
+      "description": "豆瓣当前实时热门剧集榜单。"
+    },
+    "tv_hot": {
+      "title": "热门剧集",
+      "description": "豆瓣近期热门剧集推荐。"
+    },
+    "tv_animation": {
+      "title": "热门动漫",
+      "description": "豆瓣近期热门动画与番剧推荐。"
+    },
+    "show_chinese_best_weekly": {
+      "title": "华语口碑综艺榜",
+      "description": "豆瓣每周华语口碑综艺榜单。"
+    },
+    "show_global_best_weekly": {
+      "title": "全球口碑综艺榜",
+      "description": "豆瓣每周全球口碑综艺榜单。"
+    },
+    "show_hot": {
+      "title": "热门综艺",
+      "description": "豆瓣近期热门综艺推荐。"
+    },
+    "subject_real_time_hotest": {
+      "title": "实时热门影视",
+      "description": "豆瓣综合电影与剧集实时热门榜。"
+    },
+    "recent_hot_movie_top_rated": {
+      "title": "豆瓣高分电影",
+      "description": "豆瓣高分分类热门电影。"
+    },
+    "recent_hot_movie_hidden_gem": {
+      "title": "冷门佳片",
+      "description": "豆瓣冷门高口碑电影推荐。"
+    },
+    "recent_hot_tv_domestic": {
+      "title": "热门国产剧",
+      "description": "豆瓣近期热门国产剧集。"
+    },
+    "recent_hot_tv_american": {
+      "title": "热门美剧",
+      "description": "豆瓣近期热门欧美剧集。"
+    },
+    "recent_hot_tv_japanese": {
+      "title": "热门日剧",
+      "description": "豆瓣近期热门日本剧集。"
+    },
+    "recent_hot_tv_korean": {
+      "title": "热门韩剧",
+      "description": "豆瓣近期热门韩国剧集。"
+    },
+    "recent_hot_tv_documentary": {
+      "title": "热门纪录片",
+      "description": "豆瓣近期热门纪录片。"
+    }
+  },
+  "config": {
+    "cookie": {
+      "title": "管理员 Cookie（可选）",
+      "description": "完整的豆瓣 Cookie 请求头字符串。留空时可匿名获取公开元数据与榜单；凭据仅发送到 m.douban.com 和 movie.douban.com。",
+      "placeholder": "bid=...; dbcl2=...; ck=..."
+    },
+    "user_agent": {
+      "title": "自定义 User-Agent",
+      "description": "请求豆瓣接口时使用的 User-Agent。",
+      "placeholder": "Mozilla/5.0 ..."
+    },
+    "enable_desktop_fallback": {
+      "title": "启用桌面端回退",
+      "description": "Rexxar 请求失败时，使用桌面端 JSON 联想或摘要。仅当摘要失败或信息不足时才请求条目 HTML。遇到登录要求、安全验证或限流时停止回退。"
+    },
+    "wish_sync_enabled": {
+      "title": "启用只读想看同步",
+      "description": "只读访问豆瓣想看，在 Cue 中执行所选动作，不会自动取消。"
+    },
+    "wish_sync_cron": {
+      "title": "想看同步计划（UTC）",
+      "description": "五段 cron，例如 0 2 * * * 表示每天 UTC 02:00。留空仅手动执行。"
+    },
+    "user_mappings": {
+      "title": "用户 ID 映射",
+      "description": "每行一条映射：cue_user_id=douban_uid（# 开头为注释）。支持多个 Cue 用户映射到同一个豆瓣 UID。",
+      "placeholder": "1=12345678\n2=87654321"
+    },
+    "wish_sync_initial_mode": {
+      "title": "首次同步策略",
+      "description": "控制某条用户映射首次运行想看同步时如何处理已有历史记录。",
+      "options": {
+        "baseline_only": "仅建立基线（推荐，不处理历史）",
+        "sync_existing": "同步范围内已有想看"
+      }
+    },
+    "wish_sync_actions": {
+      "title": "新增想看执行动作",
+      "description": "默认仅请求。追更仅适用于剧集，选择仅追更时跳过电影。",
+      "options": {
+        "follow_and_request": "同时追更与请求",
+        "follow_only": "仅追更",
+        "request_only": "仅请求"
+      }
+    },
+    "wish_sync_max_pages": {
+      "title": "单轮最大翻页数",
+      "description": "每轮从最新想看开始，每页 20 条。正常读满上限即可建立基线，范围外的历史不会补扫。"
+    }
+  }
+}

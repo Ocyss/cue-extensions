@@ -1,0 +1,16 @@
+{
+  "extension": {
+    "name": "OMDb / IMDb",
+    "description": "Official OMDb scraper providing IMDb, Rotten Tomatoes, and Metacritic ratings, awards, and box office metadata."
+  },
+  "config": {
+    "api_key": {
+      "title": "OMDb API Key",
+      "description": "API key from omdbapi.com."
+    },
+    "base_url": {
+      "title": "API Base URL",
+      "description": "Default https://www.omdbapi.com."
+    }
+  }
+}

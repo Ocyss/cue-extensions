@@ -1,0 +1,6 @@
+{
+  "extension": {
+    "name": "Text VFS",
+    "description": "Simulate a cloud drive directory tree via an editable tree.txt file with organize, change sync, STRM projection, and multi-hop 302 playback."
+  }
+}
